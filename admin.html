@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel de Administrador | Academia Online</title>
+
+    <link rel="stylesheet" href="css/admin.css" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="dashboard">
+      <!-- Sidebar -->
+
+      <aside class="sidebar">
+        <h2>🎓 Academia</h2>
+
+        <ul>
+          <li><i class="fa-solid fa-house"></i> Dashboard</li>
+
+          <li class="active">
+            <i class="fa-solid fa-user-shield"></i>
+            Administrador
+          </li>
+
+          <li><i class="fa-solid fa-users"></i> Usuarios</li>
+
+          <li><i class="fa-solid fa-book"></i> Cursos</li>
+
+          <li><i class="fa-solid fa-chalkboard-user"></i> Profesores</li>
+
+          <li><i class="fa-solid fa-certificate"></i> Certificados</li>
+
+          <li><i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión</li>
+        </ul>
+      </aside>
+
+      <!-- Contenido -->
+
+      <main class="content">
+        <header class="topbar">
+          <h1>Panel de Administración</h1>
+
+          <button>+ Nuevo Curso</button>
+        </header>
+
+        <!-- Estadísticas -->
+
+        <section class="stats">
+          <div class="card">
+            <i class="fa-solid fa-users"></i>
+            <h3>Usuarios</h3>
+            <p>1,250</p>
+          </div>
+
+          <div class="card">
+            <i class="fa-solid fa-book"></i>
+            <h3>Cursos</h3>
+            <p>42</p>
+          </div>
+
+          <div class="card">
+            <i class="fa-solid fa-user-tie"></i>
+            <h3>Profesores</h3>
+            <p>18</p>
+          </div>
+
+          <div class="card">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <h3>Estudiantes</h3>
+            <p>980</p>
+          </div>
+        </section>
+
+        <!-- Tabla -->
+
+        <section class="table-container">
+          <div class="table-header">
+            <h2>Últimos Usuarios Registrados</h2>
+
+            <button>Ver Todos</button>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Rol</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Juan Pérez</td>
+                <td>juan@email.com</td>
+                <td>Estudiante</td>
+                <td><span class="status active-status">Activo</span></td>
+                <td>
+                  <button class="edit">Editar</button>
+                  <button class="delete">Eliminar</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>María López</td>
+                <td>maria@email.com</td>
+                <td>Profesor</td>
+                <td><span class="status active-status">Activo</span></td>
+                <td>
+                  <button class="edit">Editar</button>
+                  <button class="delete">Eliminar</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>Carlos Gómez</td>
+                <td>carlos@email.com</td>
+                <td>Administrador</td>
+                <td><span class="status inactive-status">Inactivo</span></td>
+                <td>
+                  <button class="edit">Editar</button>
+                  <button class="delete">Eliminar</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
