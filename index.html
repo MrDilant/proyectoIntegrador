@@ -3,17 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Academia Online</title>
-
+    <title>Asignador Inteligente de Proyectos | Freelancers</title>
     <link rel="stylesheet" href="css/style.css" />
-
-    
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
-
-    
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -24,65 +19,488 @@
     <header>
       <nav class="navbar">
         <div class="logo">
-          <h2>Academia</h2>
+          <a href="index.html" style="text-decoration: none; color: inherit;"><h2>Asignador Freelance</h2></a>
         </div>
 
-        <ul class="menu">
-          <li><a href="#">Inicio</a></li>
-          <li><a href="#">Cursos</a></li>
-          <li><a href="#">Nosotros</a></li>
-          <li><a href="#">Contacto</a></li>
+        <ul class="menu" id="navMenu">
+          <!-- Dinámico -->
         </ul>
 
-        <div class="buttons">
-          <a href="login.html" class="btn-login">Iniciar Sesión</a>
-          <a href="register.html" class="btn-register">Registrarse</a>
+        <div class="buttons" id="navButtons">
+          <!-- Dinámico -->
         </div>
       </nav>
     </header>
 
-    <section class="hero">
-      <div class="hero-text">
-        <h1>Aprende las habilidades del futuro</h1>
+    <!-- LANDING VIEW (LOGGED OUT) -->
+    <div id="landingView">
+      <section class="hero">
+        <div class="hero-text">
+          <h1>Consigue tu proyecto de práctica a medida</h1>
 
-        <p>
-          Cursos online con profesores expertos, certificados y acceso desde
-          cualquier dispositivo.
-        </p>
+          <p>
+            Plataforma con asignación inteligente de proyectos para programadores freelancers.
+            Analizamos tu nivel técnico, stack de tecnologías y disponibilidad para asignarte un proyecto de práctica optimizado para ti.
+          </p>
 
-        <div class="hero-buttons">
-          <a href="#" class="btn-primary">Explorar Cursos</a>
-          <a href="#" class="btn-secondary">Saber Más</a>
+          <div class="hero-buttons">
+            <a href="register.html" class="btn-primary">Comenzar gratis</a>
+            <a href="#howItWorks" class="btn-secondary">Saber Más</a>
+          </div>
         </div>
-      </div>
 
-      <div class="hero-image">
-        <i class="fa-solid fa-graduation-cap"></i>
-      </div>
-    </section>
+        <div class="hero-image">
+          <i class="fa-solid fa-laptop-code"></i>
+        </div>
+      </section>
 
-    <section class="features">
-      <div class="card">
-        <i class="fa-solid fa-book"></i>
-        <h3>Cursos</h3>
-        <p>Contenido actualizado.</p>
-      </div>
+      <section class="features" id="howItWorks">
+        <div class="card">
+          <i class="fa-solid fa-layer-group"></i>
+          <h3>Filtro por Nivel</h3>
+          <p>Evitamos arquitecturas complejas para Juniors y exigimos Docker y CI/CD para Seniors.</p>
+        </div>
 
-      <div class="card">
-        <i class="fa-solid fa-user-tie"></i>
-        <h3>Profesores</h3>
-        <p>Expertos certificados.</p>
-      </div>
+        <div class="card">
+          <i class="fa-solid fa-clock"></i>
+          <h3>Ajuste por Tiempo</h3>
+          <p>Adaptamos el número de requerimientos funcionales para que termines dentro de tu disponibilidad.</p>
+        </div>
 
-      <div class="card">
-        <i class="fa-solid fa-certificate"></i>
-        <h3>Certificados</h3>
-        <p>Obtén reconocimiento al finalizar.</p>
-      </div>
-    </section>
+        <div class="card">
+          <i class="fa-solid fa-code-branch"></i>
+          <h3>Stack Preciso</h3>
+          <p>Generamos proyectos que utilicen exactamente las tecnologías que ya dominas, sin proponer stacks externos.</p>
+        </div>
+      </section>
+    </div>
 
-    <footer>
-      <p>© 2026 Academia Online - Todos los derechos reservados.</p>
+    <!-- APP VIEW (LOGGED IN) -->
+    <div id="appView" class="container-app" style="display: none;">
+      <section class="dashboard-form">
+        <div class="form-header">
+          <h1 id="welcomeUser">¡Bienvenido! 👋</h1>
+          <p>Configura tu perfil y obtén tu proyecto asignado inmediatamente.</p>
+        </div>
+
+        <form id="assignerForm">
+          <!-- Nivel -->
+          <div class="form-group">
+            <label class="group-title">Nivel del Programador</label>
+            <div class="radio-group">
+              <label class="radio-btn">
+                <input type="radio" name="rank" value="Junior" checked />
+                <span>Junior</span>
+              </label>
+              <label class="radio-btn">
+                <input type="radio" name="rank" value="SemiSenior" />
+                <span>SemiSenior</span>
+              </label>
+              <label class="radio-btn">
+                <input type="radio" name="rank" value="Senior" />
+                <span>Senior</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Stack -->
+          <div class="form-group">
+            <label class="group-title">Tecnologías Dominadas</label>
+            <div class="tech-grid" id="techGrid">
+              <label class="tech-chip">
+                <input type="checkbox" name="tech" value="HTML/CSS" checked />
+                <span>HTML/CSS</span>
+              </label>
+              <label class="tech-chip">
+                <input type="checkbox" name="tech" value="JavaScript" checked />
+                <span>JavaScript</span>
+              </label>
+              <label class="tech-chip">
+                <input type="checkbox" name="tech" value="Python" />
+                <span>Python</span>
+              </label>
+              <label class="tech-chip">
+                <input type="checkbox" name="tech" value="Node.js" />
+                <span>Node.js</span>
+              </label>
+              <label class="tech-chip">
+                <input type="checkbox" name="tech" value="Express" />
+                <span>Express</span>
+              </label>
+              <label class="tech-chip">
+                <input type="checkbox" name="tech" value="React" />
+                <span>React</span>
+              </label>
+              <label class="tech-chip">
+                <input type="checkbox" name="tech" value="PostgreSQL" />
+                <span>PostgreSQL</span>
+              </label>
+              <label class="tech-chip">
+                <input type="checkbox" name="tech" value="Docker" />
+                <span>Docker</span>
+              </label>
+              <label class="tech-chip">
+                <input type="checkbox" name="tech" value="Java" />
+                <span>Java</span>
+              </label>
+              <label class="tech-chip">
+                <input type="checkbox" name="tech" value="Spring Boot" />
+                <span>Spring Boot</span>
+              </label>
+              <label class="tech-chip">
+                <input type="checkbox" name="tech" value="Django" />
+                <span>Django</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Tiempos -->
+          <div class="form-row">
+            <div class="form-group half">
+              <label for="hours" class="group-title">Horas Disponibles</label>
+              <input type="number" id="hours" name="hours" min="1" max="100" placeholder="Ej: 10" required />
+            </div>
+            <div class="form-group half">
+              <label for="days" class="group-title">Días Disponibles</label>
+              <input type="number" id="days" name="days" min="1" max="30" placeholder="Ej: 5" required />
+            </div>
+          </div>
+
+          <!-- Objetivo -->
+          <div class="form-group">
+            <label for="objective" class="group-title">Objetivo de Aprendizaje (Opcional)</label>
+            <textarea id="objective" name="objective" rows="3" placeholder="Ej: Aprender buenas prácticas de bases de datos o pulir interfaces responsivas..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">Asignar Proyecto de Práctica</button>
+        </form>
+      </section>
+
+      <!-- SECCIÓN DEL RESULTADO -->
+      <section class="result-container" id="resultContainer" style="display: none;">
+        <div class="result-header">
+          <h2><i class="fa-solid fa-clipboard-check"></i> Proyecto Asignado para ti</h2>
+          <button id="copyBtn" class="btn-copy"><i class="fa-solid fa-copy"></i> Copiar Markdown</button>
+        </div>
+
+        <div class="markdown-preview" id="markdownPreview">
+          <!-- Contenido renderizado -->
+        </div>
+      </section>
+    </div>
+
+    <footer id="footer">
+      <p>© 2026 Asignador Inteligente de Proyectos - Todos los derechos reservados.</p>
     </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const user = JSON.parse(localStorage.getItem('freelancer_user'));
+
+        const navMenu = document.getElementById("navMenu");
+        const navButtons = document.getElementById("navButtons");
+        const landingView = document.getElementById("landingView");
+        const appView = document.getElementById("appView");
+        const welcomeUser = document.getElementById("welcomeUser");
+
+        if (user) {
+          // Usuario Autenticado
+          welcomeUser.innerText = `¡Bienvenido, ${user.name}! 👋`;
+          landingView.style.display = "none";
+          appView.style.display = "block";
+
+          navMenu.innerHTML = `
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="#assignerForm">Asignar Proyecto</a></li>
+          `;
+
+          navButtons.innerHTML = `
+            <span class="user-tag" style="margin-right: 15px; color: #60a5fa;"><i class="fa-solid fa-user"></i> ${user.name}</span>
+            <button id="logoutBtn" class="btn-login" style="cursor: pointer; background: transparent;">Cerrar Sesión</button>
+          `;
+
+          document.getElementById("logoutBtn").addEventListener("click", function () {
+            localStorage.removeItem('freelancer_user');
+            window.location.reload();
+          });
+        } else {
+          // Invitado
+          landingView.style.display = "block";
+          appView.style.display = "none";
+
+          navMenu.innerHTML = `
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="#howItWorks">Cómo Funciona</a></li>
+          `;
+
+          navButtons.innerHTML = `
+            <a href="login.html" class="btn-login">Iniciar Sesión</a>
+            <a href="register.html" class="btn-register">Registrarse</a>
+          `;
+        }
+
+        // Script de Asignación Inteligente
+        const form = document.getElementById("assignerForm");
+        const resultContainer = document.getElementById("resultContainer");
+        const markdownPreview = document.getElementById("markdownPreview");
+        const copyBtn = document.getElementById("copyBtn");
+        let generatedMarkdown = "";
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const rank = form.elements["rank"].value;
+          const hours = parseInt(form.elements["hours"].value);
+          const days = parseInt(form.elements["days"].value);
+          const objectiveInput = form.elements["objective"].value.trim();
+
+          // Obtener tecnologías seleccionadas
+          const selectedTechs = Array.from(form.elements["tech"])
+            .filter(cb => cb.checked)
+            .map(cb => cb.value);
+
+          if (selectedTechs.length === 0) {
+            alert("Por favor, selecciona al menos una tecnología dominada.");
+            return;
+          }
+
+          // Lógica de asignación y generación
+          let projectTitle = "";
+          let difficulty = "Bajo";
+          let totalReqs = 3;
+
+          // Regla 2: Filtrar por tiempo
+          if (hours >= 1 && hours <= 4) {
+            totalReqs = 3;
+          } else if (hours >= 5 && hours <= 8) {
+            totalReqs = 5;
+          } else if (hours >= 9 && hours <= 15) {
+            totalReqs = 7;
+          } else {
+            totalReqs = 10;
+          }
+
+          // Determinar dificultad y bases del proyecto
+          if (rank === "Junior") {
+            difficulty = "Bajo";
+            // Validaciones Junior (No arquitecturas complejas, no microservicios, no despliegues avanzados)
+            if (selectedTechs.includes("Python")) {
+              projectTitle = "Script Automatizador de Reportes en Python";
+            } else if (selectedTechs.includes("JavaScript") && selectedTechs.includes("Node.js")) {
+              projectTitle = "API REST de Notas Personales (Todo List)";
+            } else {
+              projectTitle = `Aplicación Web Frontend con ${selectedTechs.slice(0, 2).join(" y ")}`;
+            }
+          } else if (rank === "SemiSenior") {
+            difficulty = "Medio";
+            // SemiSenior (APIs REST, Autenticación, DBs, Despliegues básicos)
+            if (selectedTechs.includes("React") && selectedTechs.includes("Node.js")) {
+              projectTitle = "Gestor de Tareas Freelance con Dashboard y MongoDB";
+            } else if (selectedTechs.includes("Django")) {
+              projectTitle = "Plataforma de Suscripción para Blogs con Autenticación Django";
+            } else if (selectedTechs.includes("Spring Boot")) {
+              projectTitle = "API REST de Gestión de Almacén con JWT";
+            } else {
+              projectTitle = `Sistema de Control de Inventario con API y ${selectedTechs.slice(0, 2).join(" y ")}`;
+            }
+          } else {
+            difficulty = "Alto";
+            // Senior (Microservicios, Docker, CI/CD, Arquitectura escalable, Integración externa)
+            if (selectedTechs.includes("Docker") && (selectedTechs.includes("Node.js") || selectedTechs.includes("Spring Boot"))) {
+              projectTitle = "Microservicio de Notificaciones Distribuidas con Docker y API Gateway";
+            } else if (selectedTechs.includes("Spring Boot") && selectedTechs.includes("Docker")) {
+              projectTitle = "API de Procesamiento de Pagos Seguros con Circuit Breaker y Docker";
+            } else {
+              projectTitle = `Plataforma Escalable de Microservicios Basada en ${selectedTechs.slice(0, 2).join(" y ")} con Docker`;
+            }
+          }
+
+          // Generar Requerimientos Funcionales
+          const reqOptions = {
+            Junior: [
+              "Diseñar la interfaz responsive estructurada con HTML5 semántico.",
+              "Añadir estilos dinámicos empleando variables y Flexbox.",
+              "Implementar interactividad de eventos locales mediante JavaScript nativo.",
+              "Guardar datos en almacenamiento local (localStorage) para persistencia simple.",
+              "Realizar validaciones del lado del cliente en formularios de entrada.",
+              "Configurar navegación básica y transiciones dinámicas.",
+              "Desplegar el prototipo utilizando GitHub Pages.",
+              "Asegurar compatibilidad móvil en vistas verticales estándar."
+            ],
+            SemiSenior: [
+              "Desarrollar una API RESTful robusta con endpoints CRUD completos.",
+              "Implementar autenticación segura basada en tokens JWT.",
+              "Diseñar y conectar una base de datos relacional/NoSQL estructurada.",
+              "Aplicar middleware para el manejo global de errores y validación de datos.",
+              "Implementar filtros de consulta avanzados y paginación en búsquedas.",
+              "Establecer control de roles de usuario (Admin y Editor).",
+              "Realizar pruebas de integración básicas para las rutas críticas de la API.",
+              "Documentar la API en un estándar OpenAPI/Swagger básico."
+            ],
+            Senior: [
+              "Diseñar una arquitectura orientada a microservicios desacoplados y escalables.",
+              "Desarrollar contenedores Docker independientes para base de datos y servicios backend.",
+              "Crear un pipeline básico de CI/CD para automatizar compilación y pruebas.",
+              "Implementar sistema de cache en memoria con Redis para consultas recurrentes.",
+              "Integrar una pasarela de pagos simulada o servicio de envío de correos externo.",
+              "Implementar registros de log estructurados para auditoría de errores.",
+              "Configurar balanceador de carga simple o API Gateway para enrutar peticiones.",
+              "Implementar suite de pruebas unitarias cubriendo al menos 85% de cobertura de código.",
+              "Crear scripts de aprovisionamiento rápidos y replicables.",
+              "Documentar diagramas arquitectónicos de integración en el repositorio."
+            ]
+          };
+
+          const selectedReqPool = reqOptions[rank];
+          let finalReqs = [];
+          for (let i = 0; i < Math.min(totalReqs, selectedReqPool.length); i++) {
+            finalReqs.push(`${i + 1}. ${selectedReqPool[i]}`);
+          }
+
+          // Rellenar si faltan
+          while (finalReqs.length < totalReqs) {
+            const index = finalReqs.length;
+            finalReqs.push(`${index + 1}. Optimizar el rendimiento y asegurar la modularidad de los módulos de ${selectedTechs[index % selectedTechs.length]}.`);
+          }
+
+          // Objetivo de aprendizaje
+          const learningGoal = objectiveInput || `Aprender a estructurar un flujo de desarrollo con ${selectedTechs.join(", ")}, cumpliendo con las exigencias del nivel ${rank} y asegurando un código limpio y legible.`;
+
+          // Próximo proyecto sugerido
+          let nextSuggested = "Migración del backend actual hacia servicios en la nube serverless.";
+          if (rank === "Junior") {
+            nextSuggested = "Refactorización de la base de datos local hacia una API REST estructurada con Node.js.";
+          } else if (rank === "SemiSenior") {
+            nextSuggested = "Dockerización de la aplicación y separación del código en microservicios independientes.";
+          }
+
+          // Construcción de la respuesta estructurada EXACTA
+          generatedMarkdown = `# Proyecto Asignado
+
+## Nombre del proyecto
+
+${projectTitle}
+
+## Nivel
+
+${rank}
+
+## Tiempo estimado
+
+${hours} horas
+
+## Descripción
+
+Proyecto de práctica a medida estructurado para ser desarrollado de forma independiente, enfocado en el stack seleccionado y la disponibilidad declarada.
+
+## Objetivo de aprendizaje
+
+${learningGoal}
+
+## Stack tecnológico recomendado
+
+${selectedTechs.map(t => `* ${t}`).join("\n")}
+
+## Requerimientos funcionales
+
+${finalReqs.join("\n")}
+
+## Entregables
+
+* Código fuente
+* README
+* Base de datos
+* Documentación
+
+## Criterios de evaluación
+
+* Calidad del código
+* Arquitectura
+* Buenas prácticas
+* Cumplimiento de requisitos
+
+## Nivel de dificultad
+
+${difficulty}
+
+## Próximo proyecto sugerido
+
+${nextSuggested}`;
+
+          // Renderizar en HTML
+          let htmlRender = `
+            <h1>Proyecto Asignado</h1>
+            <hr>
+            <h3><strong>Nombre del proyecto:</strong></h3>
+            <p class="md-field">${projectTitle}</p>
+            
+            <h3><strong>Nivel:</strong></h3>
+            <p class="md-field"><span class="badge ${rank.toLowerCase()}">${rank}</span></p>
+            
+            <h3><strong>Tiempo estimado:</strong></h3>
+            <p class="md-field">${hours} horas (distribuidos en ${days} días)</p>
+            
+            <h3><strong>Descripción:</strong></h3>
+            <p class="md-field">Proyecto de práctica a medida estructurado para ser desarrollado de forma independiente, enfocado en el stack seleccionado y la disponibilidad declarada.</p>
+            
+            <h3><strong>Objetivo de aprendizaje:</strong></h3>
+            <p class="md-field">${learningGoal}</p>
+            
+            <h3><strong>Stack tecnológico recomendado:</strong></h3>
+            <ul class="md-list">
+              ${selectedTechs.map(t => `<li><i class="fa-solid fa-check text-blue"></i> ${t}</li>`).join("")}
+            </ul>
+            
+            <h3><strong>Requerimientos funcionales:</strong></h3>
+            <ol class="md-list-numbered">
+              ${finalReqs.map(r => `<li>${r.replace(/^\d+\.\s+/, "")}</li>`).join("")}
+            </ol>
+            
+            <h3><strong>Entregables:</strong></h3>
+            <ul class="md-list">
+              <li><i class="fa-solid fa-box-open text-blue"></i> Código fuente</li>
+              <li><i class="fa-solid fa-file-lines text-blue"></i> README</li>
+              <li><i class="fa-solid fa-database text-blue"></i> Base de datos</li>
+              <li><i class="fa-solid fa-circle-info text-blue"></i> Documentación</li>
+            </ul>
+            
+            <h3><strong>Criterios de evaluación:</strong></h3>
+            <ul class="md-list">
+              <li><i class="fa-solid fa-star text-blue"></i> Calidad del código</li>
+              <li><i class="fa-solid fa-diagram-project text-blue"></i> Arquitectura</li>
+              <li><i class="fa-solid fa-thumbs-up text-blue"></i> Buenas prácticas</li>
+              <li><i class="fa-solid fa-list-check text-blue"></i> Cumplimiento de requisitos</li>
+            </ul>
+            
+            <h3><strong>Nivel de dificultad:</strong></h3>
+            <p class="md-field"><span class="badge diff-${difficulty.toLowerCase()}">${difficulty}</span></p>
+            
+            <h3><strong>Próximo proyecto sugerido:</strong></h3>
+            <p class="md-field">${nextSuggested}</p>
+          `;
+
+          markdownPreview.innerHTML = htmlRender;
+          resultContainer.style.display = "block";
+          
+          // Desplazar suavemente hasta el resultado
+          resultContainer.scrollIntoView({ behavior: "smooth" });
+        });
+
+        // Copiar al portapapeles
+        copyBtn.addEventListener("click", function () {
+          navigator.clipboard.writeText(generatedMarkdown).then(function () {
+            const originalText = copyBtn.innerHTML;
+            copyBtn.innerHTML = `<i class="fa-solid fa-check"></i> ¡Copiado!`;
+            copyBtn.style.background = "#16a34a";
+            setTimeout(function () {
+              copyBtn.innerHTML = originalText;
+              copyBtn.style.background = "#2563eb";
+            }, 2000);
+          }).catch(function (err) {
+            alert("No se pudo copiar el texto automáticamente. Por favor, selecciona y copia manualmente.");
+          });
+        });
+      });
+    </script>
   </body>
 </html>

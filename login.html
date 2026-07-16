@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Iniciar Sesión | Academia Online</title>
+    <title>Iniciar Sesión | Asignador Freelance</title>
 
     <link rel="stylesheet" href="css/login.css" />
 
@@ -22,10 +22,12 @@
   <body>
     <div class="container">
       <div class="left">
-        <div class="logo">
-          <i class="fa-solid fa-graduation-cap"></i>
-          <h1>Academia Online</h1>
-        </div>
+        <a href="index.html" class="logo-link">
+          <div class="logo">
+            <i class="fa-solid fa-laptop-code"></i>
+            <h1>Asignador Freelance</h1>
+          </div>
+        </a>
 
         <h2>¡Bienvenido!</h2>
 
@@ -36,22 +38,27 @@
       </div>
 
       <div class="right">
-        <form>
+        <a href="index.html" class="btn-back">
+          <i class="fa-solid fa-arrow-left"></i> Volver al inicio
+        </a>
+
+        <form action="dashboard.html" method="GET">
           <h2>Iniciar Sesión</h2>
 
           <div class="input-box">
             <i class="fa-solid fa-envelope"></i>
-            <input type="email" placeholder="Correo electrónico" required />
+            <input type="email" name="email" placeholder="Correo electrónico" required autocomplete="username" />
           </div>
 
           <div class="input-box">
             <i class="fa-solid fa-lock"></i>
-            <input type="password" placeholder="Contraseña" required />
+            <input type="password" name="password" id="password" placeholder="Contraseña" required autocomplete="current-password" />
+            <i class="fa-solid fa-eye toggle-password" id="togglePassword" style="cursor: pointer; margin-left: 10px; color: #cbd5e1; transition: 0.2s;"></i>
           </div>
 
           <div class="options">
             <label>
-              <input type="checkbox" />
+              <input type="checkbox" name="remember" />
               Recordarme
             </label>
 
@@ -67,5 +74,39 @@
         </form>
       </div>
     </div>
+
+    <script>
+      const togglePassword = document.querySelector('#togglePassword');
+      const password = document.querySelector('#password');
+
+      togglePassword.addEventListener('click', function () {
+        const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+        password.setAttribute('type', type);
+        
+        // Alternar el icono
+        this.classList.toggle('fa-eye');
+        this.classList.toggle('fa-eye-slash');
+      });
+
+      // Hover effect on the eye icon
+      togglePassword.addEventListener('mouseenter', function() {
+        this.style.color = '#3b82f6';
+      });
+      togglePassword.addEventListener('mouseleave', function() {
+        this.style.color = '#cbd5e1';
+      });
+
+      // Simulated Login submission
+      const form = document.querySelector('form');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const email = document.querySelector('input[type="email"]').value;
+        const name = email.split('@')[0];
+        const displayName = name.charAt(0).toUpperCase() + name.slice(1);
+        
+        localStorage.setItem('freelancer_user', JSON.stringify({ name: displayName, email: email }));
+        window.location.href = 'index.html';
+      });
+    </script>
   </body>
 </html>
