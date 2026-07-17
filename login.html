@@ -18,6 +18,8 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     />
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   </head>
   <body>
     <div class="container">
@@ -42,7 +44,7 @@
           <i class="fa-solid fa-arrow-left"></i> Volver al inicio
         </a>
 
-        <form action="dashboard.html" method="GET">
+        <form action="index.html" method="GET">
           <h2>Iniciar Sesión</h2>
 
           <div class="input-box">
@@ -105,7 +107,18 @@
         const displayName = name.charAt(0).toUpperCase() + name.slice(1);
         
         localStorage.setItem('freelancer_user', JSON.stringify({ name: displayName, email: email }));
-        window.location.href = 'index.html';
+        
+        Swal.fire({
+          title: '¡Bienvenido de nuevo!',
+          text: `Hola ${displayName}, has iniciado sesión correctamente.`,
+          icon: 'success',
+          timer: 2000,
+          timerProgressBar: true,
+          showConfirmButton: false,
+          allowOutsideClick: false
+        }).then(() => {
+          window.location.href = 'index.html';
+        });
       });
     </script>
   </body>

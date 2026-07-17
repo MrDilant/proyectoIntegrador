@@ -84,18 +84,27 @@ body {
 .input-box {
   display: flex;
   align-items: center;
-  background: #334155;
+  background: transparent;
   border-radius: 10px;
   margin-bottom: 20px;
   padding: 15px;
-  border: 2px solid transparent;
+  border: 2px solid #334155;
   transition: all 0.3s ease;
 }
 
 .input-box:focus-within {
-  border-color: #60a5fa;
-  box-shadow: 0 0 10px rgba(96, 165, 250, 0.2);
-  background: #3d4f68;
+  border-color: #475569;
+  background: transparent;
+}
+
+/* Evitar el fondo azul del autocompletado */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0px 1000px #1e293b inset !important;
+  -webkit-text-fill-color: white !important;
+  transition: background-color 5000s ease-in-out 0s;
 }
 
 .input-box i {
@@ -194,3 +203,36 @@ button:hover {
   color: #60a5fa;
   transform: translateX(-3px);
 }
+
+/* SweetAlert2 Custom Styling */
+.swal2-popup {
+  background: #1e293b !important;
+  color: #ffffff !important;
+  border-radius: 15px !important;
+  border: 1px solid #334155 !important;
+  font-family: 'Poppins', sans-serif !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
+}
+
+.swal2-title {
+  color: #ffffff !important;
+}
+
+.swal2-html-container {
+  color: #cbd5e1 !important;
+}
+
+.swal2-confirm {
+  background-color: #2563eb !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  padding: 12px 24px !important;
+  box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2) !important;
+  transition: all 0.3s ease !important;
+}
+
+.swal2-confirm:hover {
+  background-color: #1d4ed8 !important;
+  transform: translateY(-1px) !important;
+}
+
